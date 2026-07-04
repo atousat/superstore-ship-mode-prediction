@@ -56,6 +56,7 @@ A Star Schema relational database was designed to structure the Superstore data 
   - Shipping
   - Returns
 
+![ERD](images/erd.png)
 --- 
 
 ## Target Variable
