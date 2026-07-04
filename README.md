@@ -1,7 +1,7 @@
 # Superstore Ship Mode Prediction
 
-This project focuses on predicting the **Ship Mode** of orders in the Superstore dataset using machine learning techniques.  
-It combines data preprocessing, classification modeling, and a Power BI dashboard for high-level analysis and presentation.
+This project presents an end-to-end data analytics and machine learning pipeline built on the Global Superstore dataset.
+It covers data engineering, relational database design (SQLite), SQL analytics, supervised machine learning, and Power BI visualization to predict the shipping mode of customer orders.
 
 ---
 
@@ -16,59 +16,78 @@ It combines data preprocessing, classification modeling, and a Power BI dashboar
 ---
 ## Project Overview
 
-The goal of this project is to build a supervised **classification model** that predicts how an order will be shipped based on customer, product, order, and geographic information.
+The main objective is to predict the shipping mode (Ship Mode) of each order based on customer, product order, and geographic features.
 
-The project workflow includes:
-- data loading and merging
-- exploratory data analysis
-- feature engineering and preprocessing
-- class imbalance handling
+The project follows a complete data workflow:
+
+- data loading and preprocessing
+- exploratory data analysis (EDA)
+- feature engineering and transformation
+- class imbalance handling using SMOTE
+- relational database design using SQLite (star schema)
+- SQL-based data analysis and querying
 - machine learning model training and evaluation
-- data export for reporting and dashboarding
+- exporting processed data for Power BI dashboard visualization
 
 ---
 
 ## Dataset
 
-The project uses multiple Superstore tables, including:
-- customer
-- product
-- order
-- shipping
-- geography
-- returns
+The dataset is derived from the Global Superstore data and includes:
 
-These tables are merged into a single analytical dataset for modeling.
+- Customer information
+- Product details
+- Order records
+- Shipping details
+- Geographic data
+- Return status
+All tables are integrated through relational keys in the SQLite database
 
 ---
+
+## Database Design (SQLite)
+A Star Schema relational database was designed to structure the Superstore data efficiently.
+**Tables include**:
+- Fact Table: Orders / Sales
+- Dimension Tables:
+  - Customers
+  - Products
+  - Geography
+  - Shipping
+  - Returns
+
+--- 
 
 ## Target Variable
 
 - **Ship Mode**
 
-This is treated as a multi-class classification problem.
+This is a multi-class classification problem, where the model predicts the shipping method for each order
 
 ---
 
-## Modeling Approach
+## Modeling Approach:
 
-The following steps are implemented in the notebook/script:
+**Preprocessing**:
+- Handling missing values
+- Categorical encoding
+- Feature scaling
 
-- categorical encoding
-- numeric feature scaling
-- class balancing using **SMOTE**
-- model training and tuning
-- performance evaluation
 
-### Models Used
+**Imbalance Handling**:
+- SMOTE (Synthetic Minority Over-sampling Technique)
+
+
+**Models**:
 - Random Forest Classifier
 - XGBoost Classifier
 
-### Evaluation Metrics
+
+**Evaluation Metrics**:
 - Accuracy
-- F1 Score
 - Precision
 - Recall
+- F1 Score
 
 ---
 
@@ -95,9 +114,11 @@ The dashboard complements the machine learning workflow and is intended for pres
 - Python
 - Pandas, NumPy
 - Scikit-learn
-- Imbalanced-learn
+- Imbalanced-learn (SMOTE)
 - XGBoost
-- Matplotlib, Seaborn, Plotly
+- SQLite
+- SQL
+- Matplotlib, Seaborn
 - Power BI
 
 ---
