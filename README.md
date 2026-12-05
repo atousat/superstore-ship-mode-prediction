@@ -1,7 +1,6 @@
 # Superstore Ship Mode Prediction
 
-This project presents an end-to-end data analytics and machine learning pipeline built on the Global Superstore dataset.
-It covers data engineering, relational database design (SQLite), SQL analytics, supervised machine learning, and Power BI visualization to predict the shipping mode of customer orders.
+An end-to-end data analytics and machine learning project built on the Global Superstore dataset. It covers relational database design (SQL Server and SQLite), SQL analytics, supervised machine learning, and a Power BI dashboard, with the goal of predicting the shipping mode of customer orders.
 
 ---
 
@@ -14,6 +13,15 @@ It covers data engineering, relational database design (SQLite), SQL analytics, 
 ![prediction](images/predictions.png)
 
 ---
+
+## Key Findings
+
+- Standard Class is 59.96% of all orders, followed by Second Class (19.95%), First Class (14.85%) and Same Day (5.24%).
+- Shipping time almost determines the ship mode: Same Day ships in 0-1 days, First Class in 1-3, Second Class in 2-5 and Standard Class in 4-7 days.
+- Shipping cost depends on the ship mode: about 39 per order for Standard Class vs about 84 for Same Day (8.1% vs 17.4% of sales).
+- Ship mode is hard to predict from order attributes. The best models reach about 61% accuracy, only slightly above the 60.1% of always predicting "Standard Class" (see Results).
+
+---
 ## Project Overview
 
 The main objective is to predict the shipping mode (Ship Mode) of each order based on customer, product order, and geographic features.
@@ -22,12 +30,11 @@ The project follows a complete data workflow:
 
 - data loading and preprocessing
 - exploratory data analysis (EDA)
-- feature engineering and transformation
-- class imbalance handling using SMOTE
-- relational database design using SQLite (star schema)
-- SQL-based data analysis and querying
+- relational database design (star schema) in SQL Server and SQLite
+- SQL-based analysis with joins, CTEs and window functions
+- feature engineering and class imbalance handling (SMOTE)
 - machine learning model training and evaluation
-- exporting processed data for Power BI dashboard visualization
+- exporting the test set for the Power BI dashboard
 
 ---
 
@@ -45,18 +52,15 @@ All tables are integrated through relational keys in the SQLite database
 
 ---
 
-## Database Design (SQLite)
-A Star Schema relational database was designed to structure the Superstore data efficiently.
-**Tables include**:
-- Fact Table: Orders / Sales
-- Dimension Tables:
-  - Customers
-  - Products
-  - Geography
-  - Shipping
-  - Returns
+## Database Design 
+A star schema structures the data: one fact table and seven dimension tables.
+
+- **Fact table**: fact_order_detail (one row per order line)
+- **Dimensions**: dim_customer, dim_product, dim_order, dim_shipping, dim_geography, dim_date, dim_returned
 
 ![ERD](images/erd.png)
+The schema was first built in SQLite (create_database.py) and then ported to SQL Server (primary keys, foreign keys, indexes, typed columns).
+
 --- 
 
 ## Target Variable
@@ -69,27 +73,26 @@ This is a multi-class classification problem, where the model predicts the shipp
 
 ## Modeling Approach:
 
+Features: sales, quantity, discount, profit, segment, category + sub-category, region + market, and date features (year, month, day, weekday, season, weekend and month-start/end flags).
+
+Excluded on purpose: Ship_Date and Shipping_Cost. Both are results of the chosen ship mode (see Key Findings), so using them would leak the answer.
+
 **Preprocessing**:
-- Handling missing values
-- Categorical encoding
-- Feature scaling
 
+- checked missing values and duplicates (none found)
+- one-hot encoding for categorical columns
+- RobustScaler for numeric columns
 
-**Imbalance Handling**:
-- SMOTE (Synthetic Minority Over-sampling Technique)
+**Imbalance handling**: SMOTE, applied to the training set only.
 
+**Models**: Random Forest and XGBoost, tuned with GridSearchCV.
 
-**Models**:
-- Random Forest Classifier
-- XGBoost Classifier
-
-
-**Evaluation Metrics**:
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-
+**Evaluation metrics**: 
+- accuracy
+-  precision
+- recall,
+- F1 score (weighted and macro)
+- confusion matrix
 ---
 
 ## Power BI Dashboard
@@ -112,14 +115,8 @@ The dashboard complements the machine learning workflow and is intended for pres
 
 ## Technologies Used
 
-- Python
-- Pandas, NumPy
-- Scikit-learn
-- Imbalanced-learn (SMOTE)
-- XGBoost
-- SQLite
-- SQL
-- Matplotlib, Seaborn
+- **Python**: Pandas, NumPy, Scikit-learn, Imbalanced-learn (SMOTE), XGBoost, Matplotlib, Seaborn, Plotly, pyodbc.
+- SQL Server (T-SQL), SQLite
 - Power BI
 
 ---
